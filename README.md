@@ -264,7 +264,7 @@ These are execution checks for the scenarios shown above. The remaining manual t
 - **Name:** Syeda Arooj Fatima Rizvi
 - **GitHub Username:** syedaaroojfatimarizvi
 - **GitHub Profile:** https://github.com/syedaaroojfatimarizvi
-- **Email:** syedaaroojfatimarizvi59@gmail.com
+- **Email:** aroojrizvidev@gmail.com
 
 ## 8. Conclusion
 
