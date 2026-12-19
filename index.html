@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Academic Journal – Python Edition 2026</title>
+<meta name="description" content="A digital editorial preview of the Python Functions & Lists assessment: Student Result Card Generator and Class Marks Analyzer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F5F2EA;--white:#fff;--ink:#222;--lav:#DCD5F5;--lime:#C6EF65;--grey:#6b6b6b;--line:#22222233;
+--h:"Bricolage Grotesque",Georgia,sans-serif;--b:"Manrope",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--ivory);color:var(--ink);font:400 1rem/1.65 var(--b)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+.mono{font-family:var(--m);font-size:.78rem;letter-spacing:.02em}
+.grey{color:var(--grey)}
+h1,h2,h3{font-family:var(--h);line-height:.98;letter-spacing:-.03em}
+h2{font-size:clamp(2.2rem,5vw,4rem);font-weight:800}
+section{padding:96px 0;border-top:1px solid var(--line)}
+/* nav */
+nav{position:sticky;top:0;z-index:9;background:var(--ivory);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav b{font:800 1rem var(--h)}
+nav ul{display:flex;gap:22px;list-style:none;padding:0}
+nav a{text-decoration:none;font:500 .78rem var(--m)}
+nav a:hover{text-decoration:underline}
+#menu{display:none;background:none;border:1px solid var(--ink);padding:6px 12px;font:500 .78rem var(--m);cursor:pointer}
+/* hero */
+.hero{border:0;padding:56px 0 72px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:7fr 4fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(3.6rem,11vw,9.5rem);font-weight:800}
+.hero h1 span{display:block}
+.hero h1 .s2{padding-left:.6em}
+.hero h1 .s3{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.hero p.lead{max-width:34ch;font-size:1.15rem;margin:28px 0}
+.mast{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:40px}
+.cover-art{position:relative;aspect-ratio:3/4;background:var(--lav);border:1px solid var(--ink)}
+.cover-art svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;background:var(--lime);padding:6px 10px;font:500 .72rem var(--m)}
+.feat-links{display:grid;gap:0;margin-top:8px}
+.feat-links a{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--ink);text-decoration:none;font:500 .82rem var(--m);transition:padding .25s}
+.feat-links a:hover{padding-left:12px;background:var(--lime)}
+/* features */
+.feature{display:grid;grid-template-columns:5fr 7fr;gap:56px;margin-top:56px}
+.feature+.feature{margin-top:96px;padding-top:56px;border-top:1px solid var(--line)}
+.feature.flip{grid-template-columns:7fr 5fr}
+.feature.flip .intro{order:2}
+.intro h3{font-size:clamp(1.9rem,3.4vw,2.9rem);font-weight:800;margin:12px 0 18px}
+.intro ul{margin:20px 0 0;padding:0;list-style:none}
+.intro li{padding:8px 0;border-top:1px solid var(--line)}
+.demo{background:var(--white);border:1px solid var(--ink);padding:28px}
+.demo .badge{display:inline-block;background:var(--ink);color:var(--ivory);padding:2px 8px;margin-bottom:16px}
+label{display:block;font:500 .72rem var(--m);margin:12px 0 4px}
+input{width:100%;font:500 1rem var(--b);padding:9px 10px;border:1px solid var(--ink);background:var(--ivory);border-radius:0}
+input[aria-invalid=true]{border-color:#b3261e;background:#fdeceb}
+.err{color:#b3261e;font:500 .72rem var(--m);min-height:1.2em;margin-top:3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.marks{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px 14px}
+.btn{display:inline-block;margin-top:18px;padding:12px 22px;background:var(--ink);color:var(--ivory);border:1px solid var(--ink);font:500 .82rem var(--m);cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--lime);color:var(--ink)}
+.btn.alt{background:none;color:var(--ink);margin-left:8px}
+.btn.alt:hover{background:var(--lav)}
+.sheet{margin-top:26px;border-top:3px double var(--ink);padding-top:18px}
+.sheet:empty{display:none}
+.sheet h4{font:800 1.5rem var(--h);letter-spacing:-.02em}
+.sheet table{width:100%;border-collapse:collapse;margin:14px 0;font:400 .88rem var(--m)}
+.sheet td{padding:5px 0;border-bottom:1px dotted var(--line)}
+.sheet td:last-child{text-align:right}
+.big{display:flex;gap:28px;align-items:baseline;flex-wrap:wrap}
+.big .g{font:800 5rem/1 var(--h);letter-spacing:-.05em}
+.res{display:inline-block;padding:3px 12px;font:500 .85rem var(--m)}
+.pass{background:var(--lime)}.fail{background:#f6c9c5}
+.note{font:400 .75rem var(--m);color:var(--grey);margin-top:12px}
+/* analyzer */
+.srow{display:grid;grid-template-columns:1fr 90px 36px;gap:8px;margin-bottom:8px}
+.srow button{border:1px solid var(--ink);background:none;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink);margin-top:22px}
+.stat{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.stat b{display:block;font:800 clamp(2rem,4vw,3rem)/1 var(--h);letter-spacing:-.04em}
+.bars{margin:22px 0}
+.bar{display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center;margin:5px 0;font:400 .78rem var(--m)}
+.bar i{display:block;height:16px;background:var(--lav);transition:width .5s}
+.bar.hi i{background:var(--lime)}.bar.lo i{background:#f6c9c5}
+.avg{position:relative}
+.list{font:400 .85rem var(--m);margin:8px 0 0;padding-left:18px}
+/* code */
+.concepts{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:48px}
+.c{padding:24px;border:1px solid var(--ink);background:var(--white)}
+.c:nth-child(1){grid-column:span 7;background:var(--lav)}
+.c:nth-child(2){grid-column:span 5}
+.c:nth-child(3){grid-column:span 4}
+.c:nth-child(4){grid-column:span 4}
+.c:nth-child(5){grid-column:span 4;background:var(--lime)}
+.c h3{font-size:1.8rem;margin-bottom:8px}
+pre{background:var(--ink);color:#f3efe3;padding:14px;margin-top:14px;overflow-x:auto;font:400 .78rem/1.6 var(--m)}
+/* process */
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:48px}
+.track{border-left:2px solid var(--ink);padding-left:24px}
+.step{position:relative;padding:0 0 28px}
+.step::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;background:var(--lime);border:2px solid var(--ink);border-radius:50%}
+.step h4{font:800 1.5rem var(--h);letter-spacing:-.02em}
+/* tests */
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.tl{list-style:none;padding:0}
+.tl li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.92rem}
+.tl .st{font:500 .72rem var(--m);min-width:92px;padding-top:3px}
+.ok{color:#2e6b00}
+details{border-top:1px solid var(--ink);padding:12px 0}
+summary{cursor:pointer;font:700 1.1rem var(--h)}
+.note-box{background:var(--lav);padding:14px 18px;margin-top:24px;border-left:4px solid var(--ink)}
+/* about + credits */
+.quote{font:800 clamp(1.8rem,4vw,3.2rem)/1.1 var(--h);letter-spacing:-.03em;max-width:22ch;margin-top:32px}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+dl{display:grid;grid-template-columns:130px 1fr;gap:8px 16px}
+dt{font:500 .72rem var(--m);color:var(--grey);padding-top:4px}
+footer{padding:32px 0;border-top:2px solid var(--ink)}
+@media(max-width:860px){
+ .hero-grid,.feature,.feature.flip,.flow,.tests,.credits{grid-template-columns:1fr;gap:32px}
+ .feature.flip .intro{order:0}
+ .concepts{grid-template-columns:1fr}.c:nth-child(n){grid-column:auto}
+ .cover-art{aspect-ratio:4/3}
+ section{padding:64px 0}
+ #menu{display:block}
+ nav ul{display:none;position:absolute;top:56px;left:0;right:0;background:var(--ivory);flex-direction:column;padding:16px 24px;border-bottom:1px solid var(--ink)}
+ nav ul.open{display:flex}
+ .stats{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+ <b>The Academic Journal</b>
+ <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+ <ul id="links">
+  <li><a href="#programs">Programs</a></li><li><a href="#code">Code</a></li><li><a href="#process">Process</a></li>
+  <li><a href="#testing">Testing</a></li><li><a href="#about">About</a></li><li><a href="#source">Source</a></li>
+ </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div class="mast mono"><span>THE ACADEMIC JOURNAL</span><span>PYTHON EDITION / 2026</span></div>
+ <div class="hero-grid">
+  <div>
+   <h1><span>Turning</span><span class="s2">Logic Into</span><span class="s3">Learning.</span></h1>
+   <p class="lead">An exploration of Python functions, strings and lists through practical academic applications.</p>
+   <div class="feat-links">
+    <a href="#result-card"><span>01</span>STUDENT RESULT CARD GENERATOR</a>
+    <a href="#analyzer"><span>02</span>CLASS MARKS ANALYZER</a>
+   </div>
+  </div>
+  <div class="cover-art" aria-hidden="true">
+   <svg viewBox="0 0 300 400" fill="none" stroke="#222" stroke-width="1">
+    <g opacity=".25"><path d="M0 100h300M0 200h300M0 300h300M75 0v400M150 0v400M225 0v400"/></g>
+    <circle cx="205" cy="130" r="78" fill="#C6EF65"/>
+    <path d="M30 330 L90 250 L140 280 L200 190 L270 215" stroke-width="3"/>
+    <g fill="#222" stroke="none"><circle cx="30" cy="330" r="5"/><circle cx="90" cy="250" r="5"/><circle cx="140" cy="280" r="5"/><circle cx="200" cy="190" r="5"/><circle cx="270" cy="215" r="5"/></g>
+    <text x="22" y="64" font-family="IBM Plex Mono,monospace" font-size="13" fill="#222" stroke="none">f(x) = Σ marks / n</text>
+    <text x="22" y="378" font-family="IBM Plex Mono,monospace" font-size="11" fill="#222" stroke="none">def get_grade(percentage):</text>
+   </svg>
+   <span class="tag" style="right:14px;bottom:44px">grade = "A+"</span>
+  </div>
+ </div>
+</div></header>
+
+<section id="programs"><div class="wrap">
+ <p class="mono grey">Featured programs</p>
+ <h2>Two programs,<br>two features.</h2>
+
+ <article class="feature" id="result-card">
+  <div class="intro">
+   <p class="mono grey">Feature 01 · result_card_generator.py</p>
+   <h3>Student Result Card Generator</h3>
+   <p>A student result generation system designed to organize academic information and calculate student performance.</p>
+   <ul>
+    <li>Student information input</li><li>Subject marks input (five subjects)</li><li>Total marks calculation</li>
+    <li>Percentage calculation</li><li>Grade determination</li><li>Pass/fail result</li>
+   </ul>
+   <p class="note">Grade comes from the percentage. Result is separate: any subject below 40 means FAIL.</p>
+  </div>
+  <div class="demo">
+   <span class="badge mono">Browser demonstration · JavaScript equivalent of the Python logic</span>
+   <form id="rcForm" novalidate>
+    <div class="row2">
+     <div><label for="rcName">Student name</label><input id="rcName" value="  arooj fatima "><div class="err" id="eName"></div></div>
+     <div><label for="rcRoll">Roll number</label><input id="rcRoll" value="1025" inputmode="numeric"><div class="err" id="eRoll"></div></div>
+    </div>
+    <div class="marks" id="rcMarks"></div>
+    <button class="btn" type="submit">Generate result card</button>
+    <button class="btn alt" type="button" id="rcFail">Load below-40 example</button>
+   </form>
+   <div class="sheet" id="rcOut" aria-live="polite"></div>
+  </div>
+ </article>
+
+ <article class="feature flip" id="analyzer">
+  <div class="intro">
+   <p class="mono grey">Feature 02 · class_marks_analyzer.py</p>
+   <h3>Class Marks Analyzer</h3>
+   <p>A class performance analysis program that processes student marks and presents useful academic statistics.</p>
+   <ul>
+    <li>Student records (names and marks in separate lists)</li><li>Class average</li><li>Highest and lowest marks, including ties</li>
+    <li>Pass (50 or above) and fail counts</li><li>Students above the class average</li><li>Marks sorted high to low</li>
+   </ul>
+  </div>
+  <div class="demo">
+   <span class="badge mono">Browser demonstration · JavaScript equivalent of the Python logic</span>
+   <div id="caRows"></div>
+   <button class="btn" id="caAdd" type="button">Add student</button>
+   <button class="btn alt" id="caRun" type="button">Analyze class</button>
+   <div class="err" id="caErr" role="alert"></div>
+   <div class="sheet" id="caOut" aria-live="polite"></div>
+  </div>
+ </article>
+</div></section>
+
+<section id="code"><div class="wrap">
+ <p class="mono grey">Inside the code</p>
+ <h2>Five ideas<br>doing the work.</h2>
+ <div class="concepts">
+  <div class="c"><h3>Functions</h3><p>Each task has its own <code>def</code>: validating input, calculating the percentage, picking a grade. They take parameters and return values.</p>
+<pre>def calculate_percentage(total, max_total):
+    return (total / max_total) * 100</pre></div>
+  <div class="c"><h3>Strings</h3><p><code>strip()</code> and <code>title()</code> clean names, <code>isdigit()</code> checks roll numbers, and f-strings format the printed output.</p>
+<pre>name.strip().title()
+roll_number.isdigit()</pre></div>
+  <div class="c"><h3>Lists</h3><p>Names and marks sit in parallel lists, filled with <code>append()</code> and read with <code>sum()</code>, <code>max()</code>, <code>min()</code>, <code>sorted()</code> and <code>zip()</code>.</p>
+<pre>sorted(marks, reverse=True)</pre></div>
+  <div class="c"><h3>Loops</h3><p><code>while True</code> repeats a prompt until the input is valid. <code>for</code> walks through subjects and students.</p>
+<pre>for subject in SUBJECTS:
+    marks_list.append(...)</pre></div>
+  <div class="c"><h3>Conditionals</h3><p><code>if / elif / else</code> maps a percentage to a grade. <code>any()</code> decides the fail rule.</p>
+<pre>if any(m &lt; 40 for m in marks_list):
+    result = "FAIL"</pre></div>
+ </div>
+ <p class="note">Input checks also use <code>try / except ValueError</code> for non-numeric marks.</p>
+</div></section>
+
+<section id="process"><div class="wrap">
+ <p class="mono grey">The process</p>
+ <h2>Input, processing,<br>output.</h2>
+ <div class="flow">
+  <div><h3 style="font-size:1.6rem;margin-bottom:24px">Result card generator</h3>
+   <div class="track">
+    <div class="step"><p class="mono grey">Input</p><h4>Name, roll number, five marks</h4><p>Each value is re-requested until it is valid: non-empty name, digits-only roll number, marks from 0 to 100.</p></div>
+    <div class="step"><p class="mono grey">Processing</p><h4>Total, percentage, grade, result</h4><p>Marks are summed and divided by 500. A grade is chosen from the percentage; any mark below 40 sets FAIL.</p></div>
+    <div class="step"><p class="mono grey">Output</p><h4>A formatted result card</h4><p>Printed with f-strings, percentage to two decimals.</p></div>
+   </div></div>
+  <div><h3 style="font-size:1.6rem;margin-bottom:24px">Class marks analyzer</h3>
+   <div class="track">
+    <div class="step"><p class="mono grey">Input</p><h4>Student count, then names and marks</h4><p>Count must be a positive whole number. Records are appended to two lists.</p></div>
+    <div class="step"><p class="mono grey">Processing</p><h4>Statistics from the lists</h4><p>Average, highest and lowest (with ties), pass and fail counts, above-average students.</p></div>
+    <div class="step"><p class="mono grey">Output</p><h4>Class analysis report</h4><p>Includes marks sorted from highest to lowest.</p></div>
+   </div></div>
+ </div>
+</div></section>
+
+<section id="testing"><div class="wrap">
+ <p class="mono grey">Testing and verification</p>
+ <h2>What was run,<br>what is still to run.</h2>
+ <div class="tests">
+  <div>
+   <h3 style="font-size:1.6rem">Verified (Python 3.13.5)</h3>
+   <ul class="tl">
+    <li><span class="st ok">PASSED</span>result_card_generator.py syntax check</li>
+    <li><span class="st ok">PASSED</span>class_marks_analyzer.py syntax check</li>
+    <li><span class="st ok">PASSED</span>Result card normal-input smoke test</li>
+    <li><span class="st ok">PASSED</span>Class analyzer normal-input smoke test</li>
+    <li><span class="st ok">PASSED</span>Below-40 subject forces FAIL</li>
+    <li><span class="st ok">PASSED</span>Invalid class marks rejected and re-requested</li>
+   </ul>
+  </div>
+  <div>
+   <h3 style="font-size:1.6rem">Manual scenarios (not yet marked passed)</h3>
+   <details><summary>Result card, RC01 to RC11</summary>
+    <ul class="tl">
+     <li><span class="st grey">TO RUN</span>RC01–RC05: marks bands should give A+, A, B, C, D with PASS</li>
+     <li><span class="st grey">TO RUN</span>RC06: 95, 95, 35, 95, 95 should give grade A+ but FAIL</li>
+     <li><span class="st grey">TO RUN</span>RC07–RC09: -5, 105 and abc as marks are rejected</li>
+     <li><span class="st grey">TO RUN</span>RC10: roll number 12A is rejected</li>
+     <li><span class="st grey">TO RUN</span>RC11: padded name is shown in cleaned title case</li>
+    </ul></details>
+   <details><summary>Class analyzer, CA01 to CA10</summary>
+    <ul class="tl">
+     <li><span class="st grey">TO RUN</span>CA01: 85, 92, 45, 78 gives average 75.00, 3 pass, 1 fail</li>
+     <li><span class="st grey">TO RUN</span>CA02–CA04: -1, 101 and text as marks are rejected</li>
+     <li><span class="st grey">TO RUN</span>CA05–CA06: all pass gives 0 failed; all fail gives 0 passed</li>
+     <li><span class="st grey">TO RUN</span>CA07–CA08: tied highest or lowest shows both names</li>
+     <li><span class="st grey">TO RUN</span>CA09: random order gives descending output</li>
+     <li><span class="st grey">TO RUN</span>CA10: 0 students is rejected</li>
+    </ul></details>
+  </div>
+ </div>
+ <p class="note-box">The browser demonstrations above are JavaScript re-implementations. They do not run the original Python files, and they are not evidence that the Python test cases passed.</p>
+</div></section>
+
+<section id="about"><div class="wrap">
+ <p class="mono grey">Behind the project</p>
+ <p class="quote">Built as part of my Python programming learning journey, this assessment helped me strengthen my understanding of functions, strings, lists and structured problem-solving.</p>
+ <p class="mono" style="margin-top:28px">Syeda Arooj Fatima Rizvi</p>
+</div></section>
+
+<section id="source"><div class="wrap">
+ <p class="mono grey">Source and credits</p>
+ <h2>Read the<br>original code.</h2>
+ <div class="credits">
+  <dl>
+   <dt>Repository</dt><dd><a href="https://github.com/syedaaroojfatimarizvi/python-functions-lists-assessment">syedaaroojfatimarizvi/python-functions-lists-assessment</a></dd>
+   <dt>Files</dt><dd>result_card_generator.py<br>class_marks_analyzer.py<br>README.md<br>index.html (this preview)</dd>
+   <dt>Technologies</dt><dd>Python 3 (assessment); HTML, CSS, JavaScript (preview)</dd>
+   <dt>Assessment</dt><dd>Functions, Strings and Lists</dd>
+   <dt>Author</dt><dd>Syeda Arooj Fatima Rizvi · <a href="mailto:aroojrizvidev@gmail.com">aroojrizvidev@gmail.com</a></dd>
+  </dl>
+  <div><a class="btn" href="https://github.com/syedaaroojfatimarizvi/python-functions-lists-assessment" target="_blank" rel="noopener">Explore the source code on GitHub</a></div>
+ </div>
+</div></section>
+<footer><div class="wrap mono grey">The Academic Journal · Python Edition 2026</div></footer>
+
+<script>
+const SUBJECTS=["English","Mathematics","Computer","Physics","Statistics"];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>String(+n.toFixed(6)); // like Python's :g for these ranges
+const title=s=>s.trim().replace(/\S+/g,w=>w[0].toUpperCase()+w.slice(1).toLowerCase());
+function getGrade(p){return p>=90?"A+":p>=80?"A":p>=70?"B":p>=60?"C":p>=50?"D":"Fail"}
+function validMark(v){v=String(v).trim();if(v===""||isNaN(Number(v)))return null;const n=Number(v);return n>=0&&n<=100?n:null}
+
+/* nav */
+const menu=$("menu"),links=$("links");
+menu.onclick=()=>{const o=links.classList.toggle("open");menu.setAttribute("aria-expanded",o)};
+links.onclick=e=>{if(e.target.tagName==="A"){links.classList.remove("open");menu.setAttribute("aria-expanded",false)}};
+
+/* result card */
+const defaults=[85,92,88,78,90];
+$("rcMarks").innerHTML=SUBJECTS.map((s,i)=>`<div><label for="m${i}">${s}</label><input id="m${i}" value="${defaults[i]}" inputmode="decimal"><div class="err" id="em${i}"></div></div>`).join("");
+$("rcFail").onclick=()=>{[95,95,35,95,95].forEach((v,i)=>$("m"+i).value=v);$("rcForm").requestSubmit()};
+$("rcForm").onsubmit=e=>{
+ e.preventDefault();let ok=true;
+ const name=title($("rcName").value),roll=$("rcRoll").value.trim();
+ const bad=(inp,msg,box)=>{inp.setAttribute("aria-invalid","true");$(box).textContent=msg;ok=false};
+ const good=(inp,box)=>{inp.removeAttribute("aria-invalid");$(box).textContent=""};
+ name?good($("rcName"),"eName"):bad($("rcName"),"Name cannot be empty.","eName");
+ /^[0-9]+$/.test(roll)?good($("rcRoll"),"eRoll"):bad($("rcRoll"),"Invalid roll number. Digits only.","eRoll");
+ const marks=SUBJECTS.map((s,i)=>{const v=validMark($("m"+i).value);v===null?bad($("m"+i),"Enter a number from 0 to 100.","em"+i):good($("m"+i),"em"+i);return v});
+ if(!ok){$("rcOut").innerHTML="";return}
+ const total=marks.reduce((a,b)=>a+b,0),max=SUBJECTS.length*100,pct=total/max*100,grade=getGrade(pct);
+ const pass=!marks.some(m=>m<40);
+ $("rcOut").innerHTML=`<h4>Student result card</h4>
+ <p class="mono">${esc(name)} · Roll ${esc(roll)}</p>
+ <table>${SUBJECTS.map((s,i)=>`<tr><td>${s}</td><td>${fmt(marks[i])}</td></tr>`).join("")}
+ <tr><td><b>Total marks</b></td><td><b>${fmt(total)} / ${max}</b></td></tr>
+ <tr><td><b>Percentage</b></td><td><b>${pct.toFixed(2)}%</b></td></tr></table>
+ <div class="big"><span class="g" aria-label="Grade ${grade}">${grade}</span><span class="res ${pass?"pass":"fail"}">${pass?"PASS":"FAIL"}</span></div>
+ ${!pass&&grade!=="Fail"?'<p class="note">Grade is based on percentage, but one subject is below 40, so the result is FAIL.</p>':""}`;
+};
+
+/* analyzer */
+const sample=[["Ali",85],["Sara",92],["Ahmed",45],["Ayesha",78]];
+function addRow(n="",m=""){
+ const d=document.createElement("div");d.className="srow";
+ d.innerHTML=`<input aria-label="Student name" placeholder="Name" value="${esc(String(n))}"><input aria-label="Marks" placeholder="0-100" inputmode="decimal" value="${m}"><button type="button" aria-label="Remove student">×</button>`;
+ d.querySelector("button").onclick=()=>d.remove();$("caRows").appendChild(d);
+}
+sample.forEach(r=>addRow(...r));
+$("caAdd").onclick=()=>addRow();
+$("caRun").onclick=()=>{
+ const names=[],marks=[];$("caErr").textContent="";$("caOut").innerHTML="";
+ const rows=[...document.querySelectorAll(".srow")];
+ if(!rows.length){$("caErr").textContent="Add at least one student.";return}
+ for(const [i,r] of rows.entries()){
+  const [a,b]=r.querySelectorAll("input"),n=title(a.value),m=validMark(b.value);
+  if(!n){$("caErr").textContent=`Student ${i+1}: name cannot be empty.`;a.focus();return}
+  if(m===null){$("caErr").textContent=`${n}: marks must be a number from 0 to 100.`;b.focus();return}
+  names.push(n);marks.push(m);
+ }
+ const avg=marks.reduce((a,b)=>a+b,0)/marks.length,hi=Math.max(...marks),lo=Math.min(...marks);
+ const hiN=names.filter((_,i)=>marks[i]===hi),loN=names.filter((_,i)=>marks[i]===lo);
+ const pass=marks.filter(m=>m>=50).length,above=names.map((n,i)=>[n,marks[i]]).filter(x=>x[1]>avg);
+ const order=names.map((n,i)=>[n,marks[i]]).sort((a,b)=>b[1]-a[1]);
+ const st=(v,l)=>`<div class="stat"><b>${v}</b><span class="mono grey">${l}</span></div>`;
+ $("caOut").innerHTML=`<h4>Class analysis</h4><div class="stats">
+ ${st(marks.length,"Total students")}${st(avg.toFixed(2),"Class average")}${st(pass+" / "+(marks.length-pass),"Passed / failed")}
+ ${st(fmt(hi),"Highest: "+esc(hiN.join(", ")))}${st(fmt(lo),"Lowest: "+esc(loN.join(", ")))}</div>
+ <div class="bars" role="img" aria-label="Bar chart of marks, highest to lowest">${order.map(([n,m])=>`<div class="bar ${m===hi?"hi":m===lo?"lo":""}"><span>${esc(n)}</span><i style="width:${m}%"></i><span>${fmt(m)}</span></div>`).join("")}
+ <p class="note">Green: highest · Red: lowest · Average ${avg.toFixed(2)}</p></div>
+ <p class="mono grey">Students above class average</p>
+ ${above.length?`<ul class="list">${above.map(([n,m])=>`<li>${esc(n)}: ${fmt(m)}</li>`).join("")}</ul>`:"<p>No students scored above the class average.</p>"}
+ <p class="mono grey" style="margin-top:14px">Marks in descending order</p>
+ <p class="mono">[${order.map(x=>"'"+fmt(x[1])+"'").join(", ")}]</p>`;
+};
+$("caRun").click();$("rcForm").requestSubmit();
+</script>
+</body>
+</html>
