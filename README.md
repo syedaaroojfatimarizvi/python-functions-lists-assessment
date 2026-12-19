@@ -1,5 +1,13 @@
 # Python Functions & Lists Assessment
 
+<p align="center">
+  <a href="https://htmlpreview.github.io/?https://github.com/syedaaroojfatimarizvi/python-functions-lists-assessment/blob/main/index.html">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Open%20Live%20Preview-222222?style=for-the-badge&labelColor=C6EF65" alt="Open Live Preview">
+  </a>
+</p>
+
+<p align="center"><sub>Opens <code>index.html</code>, an editorial browser preview of this project. The preview is a JavaScript demonstration and does not run the original Python files.</sub></p>
+
 ## Project Overview
 
 This project contains two separate Python programs created for the Functions, Strings and Lists assessment. The programs practise reusable functions, string handling, lists, loops, input validation, calculations, and formatted output.
@@ -10,6 +18,7 @@ This project contains two separate Python programs created for the Functions, St
 python-functions-lists-assessment/
 ├── result_card_generator.py
 ├── class_marks_analyzer.py
+├── index.html
 └── README.md
 ```
 
@@ -114,6 +123,8 @@ python class_marks_analyzer.py
 ```
 
 On some systems, use `python3` instead of `python`.
+
+**View the project preview:** click the **Open Live Preview** button at the top of this page, or open `index.html` in any web browser.
 
 ## 5. Sample Input and Output
 
